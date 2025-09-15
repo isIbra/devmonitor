@@ -38,3 +38,9 @@ dist/
 # DevMonitor specific
 devmonitor
 debug.log
+
+# Homebrew files (these belong in separate tap repo)
+homebrew-formula.rb
+
+# Development files
+ROADMAP.md
