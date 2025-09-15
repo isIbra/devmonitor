@@ -19,7 +19,7 @@ LDFLAGS="-s -w -X main.Version=${VERSION} -X main.BuildTime=${BUILD_TIME} -X mai
 echo "📦 Building for macOS (current architecture)..."
 
 # Build optimized binary
-go build -ldflags "${LDFLAGS}" -o dist/devmonitor ./src
+go build -ldflags "${LDFLAGS}" -o dist/devmonitor .
 
 echo "✅ Build complete!"
 echo ""
