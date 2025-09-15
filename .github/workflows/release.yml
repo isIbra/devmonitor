@@ -27,14 +27,14 @@ jobs:
         id: version
         run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
 
-      - name: Build binaries
+      - name: Build binary
         run: |
-          make release VERSION=${{ steps.version.outputs.VERSION }}
+          make build VERSION=${{ steps.version.outputs.VERSION }}
 
       - name: Create checksums
         run: |
           cd dist
-          shasum -a 256 devmonitor-darwin-* > checksums.txt
+          shasum -a 256 devmonitor > checksums.txt
           cat checksums.txt
 
       - name: Create release
@@ -54,14 +54,9 @@ jobs:
             ```
             
             #### Manual Installation
-            Download the appropriate binary for your architecture:
-            - **Apple Silicon (M1/M2/M3)**: `devmonitor-darwin-arm64`
-            - **Intel Macs**: `devmonitor-darwin-amd64` 
-            - **Universal Binary**: `devmonitor-darwin-universal` (works on both)
-            
             ```bash
-            # Download and install (replace with your architecture)
-            curl -L -o devmonitor https://github.com/ibrahem-softwareeng/devmonitor/releases/download/${{ steps.version.outputs.VERSION }}/devmonitor-darwin-universal
+            # Download and install
+            curl -L -o devmonitor https://github.com/ibrahem-softwareeng/devmonitor/releases/download/${{ steps.version.outputs.VERSION }}/devmonitor
             chmod +x devmonitor
             sudo mv devmonitor /usr/local/bin/
             ```
@@ -75,9 +70,7 @@ jobs:
             ### Changes
             See the commit history for detailed changes in this release.
           files: |
-            dist/devmonitor-darwin-amd64
-            dist/devmonitor-darwin-arm64
-            dist/devmonitor-darwin-universal
+            dist/devmonitor
             dist/checksums.txt
           draft: false
           prerelease: false
