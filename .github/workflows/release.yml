@@ -49,14 +49,14 @@ jobs:
             
             #### Homebrew (Recommended)
             ```bash
-            brew tap ibrahem-softwareeng/devmonitor
+            brew tap isIbra/devmonitor
             brew install devmonitor
             ```
             
             #### Manual Installation
             ```bash
             # Download and install
-            curl -L -o devmonitor https://github.com/ibrahem-softwareeng/devmonitor/releases/download/${{ steps.version.outputs.VERSION }}/devmonitor
+            curl -L -o devmonitor https://github.com/isIbra/devmonitor/releases/download/${{ steps.version.outputs.VERSION }}/devmonitor
             chmod +x devmonitor
             sudo mv devmonitor /usr/local/bin/
             ```
