@@ -11,13 +11,13 @@ import (
 // Interactive settings management
 func handleSettingsInput() {
 	scanner := bufio.NewScanner(os.Stdin)
-	
+
 	for {
 		fmt.Printf("\nEnter your choice (0-8): ")
 		if !scanner.Scan() {
 			break
 		}
-		
+
 		input := strings.TrimSpace(scanner.Text())
 		switch input {
 		case "0":
@@ -49,13 +49,13 @@ func handleSettingsInput() {
 func toggleProcessMonitoring() {
 	config := getConfig()
 	newValue := !config.EnableProcessMonitoring
-	
+
 	err := toggleFeature("process_monitoring", newValue)
 	if err != nil {
 		fmt.Printf("Error toggling process monitoring: %v\n", err)
 		return
 	}
-	
+
 	status := "DISABLED"
 	if newValue {
 		status = "ENABLED"
@@ -67,13 +67,13 @@ func toggleProcessMonitoring() {
 func toggleDockerMonitoring() {
 	config := getConfig()
 	newValue := !config.EnableDockerMonitoring
-	
+
 	err := toggleFeature("docker_monitoring", newValue)
 	if err != nil {
 		fmt.Printf("Error toggling docker monitoring: %v\n", err)
 		return
 	}
-	
+
 	status := "DISABLED"
 	if newValue {
 		status = "ENABLED"
@@ -85,19 +85,19 @@ func toggleDockerMonitoring() {
 func toggleAutoRestart() {
 	config := getConfig()
 	newValue := !config.EnableAutoRestart
-	
+
 	err := toggleFeature("auto_restart", newValue)
 	if err != nil {
 		fmt.Printf("Error toggling auto-restart: %v\n", err)
 		return
 	}
-	
+
 	status := "DISABLED"
 	if newValue {
 		status = "ENABLED"
 	}
 	fmt.Printf("✅ Auto-Restart %s\n", status)
-	
+
 	if newValue {
 		fmt.Println("⚠️  WARNING: Auto-restart will automatically restart crashed processes!")
 	}
@@ -110,25 +110,25 @@ func addCustomPortInteractive() {
 	if !scanner.Scan() {
 		return
 	}
-	
+
 	input := strings.TrimSpace(scanner.Text())
 	port, err := strconv.Atoi(input)
 	if err != nil {
 		fmt.Printf("Invalid port number: %s\n", input)
 		return
 	}
-	
+
 	if port < 1 || port > 65535 {
 		fmt.Printf("Port must be between 1 and 65535, got: %d\n", port)
 		return
 	}
-	
+
 	err = addCustomPort(port)
 	if err != nil {
 		fmt.Printf("Error adding port: %v\n", err)
 		return
 	}
-	
+
 	fmt.Printf("✅ Added port %d to custom ports\n", port)
 }
 
@@ -139,28 +139,28 @@ func removeCustomPortInteractive() {
 		fmt.Println("No custom ports configured")
 		return
 	}
-	
+
 	fmt.Printf("Custom ports: %v\n", config.CustomPorts)
 	fmt.Printf("Enter port number to remove: ")
-	
+
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
 		return
 	}
-	
+
 	input := strings.TrimSpace(scanner.Text())
 	port, err := strconv.Atoi(input)
 	if err != nil {
 		fmt.Printf("Invalid port number: %s\n", input)
 		return
 	}
-	
+
 	err = removeCustomPort(port)
 	if err != nil {
 		fmt.Printf("Error removing port: %v\n", err)
 		return
 	}
-	
+
 	fmt.Printf("✅ Removed port %d from custom ports\n", port)
 }
 
@@ -168,25 +168,25 @@ func removeCustomPortInteractive() {
 func setRefreshIntervalInteractive() {
 	fmt.Printf("Current refresh interval: %d seconds\n", getConfig().RefreshInterval)
 	fmt.Printf("Enter new refresh interval (1-60 seconds): ")
-	
+
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
 		return
 	}
-	
+
 	input := strings.TrimSpace(scanner.Text())
 	interval, err := strconv.Atoi(input)
 	if err != nil {
 		fmt.Printf("Invalid interval: %s\n", input)
 		return
 	}
-	
+
 	err = setRefreshInterval(interval)
 	if err != nil {
 		fmt.Printf("Error setting refresh interval: %v\n", err)
 		return
 	}
-	
+
 	fmt.Printf("✅ Set refresh interval to %d seconds\n", interval)
 	fmt.Println("🔄 Restart DevMonitor for changes to take effect")
 }
@@ -194,24 +194,24 @@ func setRefreshIntervalInteractive() {
 // Reset config interactively
 func resetConfigInteractive() {
 	fmt.Printf("⚠️  WARNING: This will reset ALL settings to defaults. Continue? (y/N): ")
-	
+
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
 		return
 	}
-	
+
 	input := strings.ToLower(strings.TrimSpace(scanner.Text()))
 	if input != "y" && input != "yes" {
 		fmt.Println("Reset cancelled")
 		return
 	}
-	
+
 	err := resetConfig()
 	if err != nil {
 		fmt.Printf("Error resetting config: %v\n", err)
 		return
 	}
-	
+
 	fmt.Println("✅ Configuration reset to defaults")
 	fmt.Println("🔄 Restart DevMonitor for changes to take effect")
 }
@@ -223,7 +223,7 @@ func exportConfigInteractive() {
 		fmt.Printf("Error exporting config: %v\n", err)
 		return
 	}
-	
+
 	fmt.Println("\n" + strings.Repeat("=", 50))
 	fmt.Println("📄 CURRENT CONFIGURATION:")
 	fmt.Println(strings.Repeat("=", 50))
@@ -235,17 +235,17 @@ func exportConfigInteractive() {
 // List all ports being monitored
 func listAllPorts() {
 	config := getConfig()
-	
+
 	fmt.Println("\n📡 ALL MONITORED PORTS:")
 	fmt.Println(strings.Repeat("-", 30))
-	
+
 	fmt.Printf("Default Ports: %v\n", config.MonitoredPorts)
 	if len(config.CustomPorts) > 0 {
 		fmt.Printf("Custom Ports:  %v\n", config.CustomPorts)
 	} else {
 		fmt.Printf("Custom Ports:  None\n")
 	}
-	
+
 	allPorts := getAllMonitoredPorts()
 	fmt.Printf("Total Ports:   %d ports\n", len(allPorts))
 	fmt.Printf("All Combined:  %v\n", allPorts)
@@ -254,10 +254,10 @@ func listAllPorts() {
 // Show feature status
 func showFeatureStatus() {
 	config := getConfig()
-	
+
 	fmt.Println("\n⚙️ FEATURE STATUS:")
 	fmt.Println(strings.Repeat("-", 25))
-	
+
 	features := map[string]bool{
 		"Process Monitoring": config.EnableProcessMonitoring,
 		"Docker Monitoring":  config.EnableDockerMonitoring,
@@ -265,10 +265,10 @@ func showFeatureStatus() {
 		"Crash Detection":    config.EnableCrashDetection,
 		"Auto Restart":       config.EnableAutoRestart,
 		"Notifications":      config.ShowNotifications,
-		"Tooltips":          config.ShowTooltips,
-		"Auto-start":        config.AutoStartOnBoot,
+		"Tooltips":           config.ShowTooltips,
+		"Auto-start":         config.AutoStartOnBoot,
 	}
-	
+
 	for name, enabled := range features {
 		status := "❌ DISABLED"
 		if enabled {
@@ -290,13 +290,13 @@ func quickToggleDocker() {
 func quickToggleSystem() {
 	config := getConfig()
 	newValue := !config.EnableSystemMonitoring
-	
+
 	err := toggleFeature("system_monitoring", newValue)
 	if err != nil {
 		fmt.Printf("Error toggling system monitoring: %v\n", err)
 		return
 	}
-	
+
 	status := "DISABLED"
 	if newValue {
 		status = "ENABLED"

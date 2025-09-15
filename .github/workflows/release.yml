@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.21'
+
+      - name: Get version
+        id: version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Build binaries
+        run: |
+          make release VERSION=${{ steps.version.outputs.VERSION }}
+
+      - name: Create checksums
+        run: |
+          cd dist
+          shasum -a 256 devmonitor-darwin-* > checksums.txt
+          cat checksums.txt
+
+      - name: Create release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ steps.version.outputs.VERSION }}
+          name: DevMonitor ${{ steps.version.outputs.VERSION }}
+          body: |
+            ## DevMonitor ${{ steps.version.outputs.VERSION }}
+            
+            ### Installation
+            
+            #### Homebrew (Recommended)
+            ```bash
+            brew tap ibrahem-softwareeng/devmonitor
+            brew install devmonitor
+            ```
+            
+            #### Manual Installation
+            Download the appropriate binary for your architecture:
+            - **Apple Silicon (M1/M2/M3)**: `devmonitor-darwin-arm64`
+            - **Intel Macs**: `devmonitor-darwin-amd64` 
+            - **Universal Binary**: `devmonitor-darwin-universal` (works on both)
+            
+            ```bash
+            # Download and install (replace with your architecture)
+            curl -L -o devmonitor https://github.com/ibrahem-softwareeng/devmonitor/releases/download/${{ steps.version.outputs.VERSION }}/devmonitor-darwin-universal
+            chmod +x devmonitor
+            sudo mv devmonitor /usr/local/bin/
+            ```
+            
+            ### Usage
+            ```bash
+            devmonitor --help
+            devmonitor
+            ```
+            
+            ### Changes
+            See the commit history for detailed changes in this release.
+          files: |
+            dist/devmonitor-darwin-amd64
+            dist/devmonitor-darwin-arm64
+            dist/devmonitor-darwin-universal
+            dist/checksums.txt
+          draft: false
+          prerelease: false

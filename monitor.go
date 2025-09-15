@@ -19,12 +19,12 @@ type DevProcess struct {
 // Get development ports from configuration
 func getDevPorts() []string {
 	ports := getAllMonitoredPorts()
-	
+
 	var portStrings []string
 	for _, port := range ports {
 		portStrings = append(portStrings, fmt.Sprintf("%d", port))
 	}
-	
+
 	return portStrings
 }
 
@@ -70,7 +70,7 @@ func getProcessOnPort(port string) *DevProcess {
 // Scan all development ports
 func scanDevPorts() []DevProcess {
 	var activeProcesses []DevProcess
-	
+
 	// Get ports from configuration
 	devPorts := getDevPorts()
 
