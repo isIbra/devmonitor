@@ -23,34 +23,50 @@ DevMonitor is a native macOS menu bar application that monitors your development
 
 ## 🚀 Installation
 
-### Quick Install
+### Homebrew (Recommended)
 ```bash
-# Download and run
-curl -L https://github.com/user/devmonitor/releases/latest/download/devmonitor -o devmonitor
+brew tap ibrahem-softwareeng/devmonitor
+brew install devmonitor
+devmonitor
+```
+> After installation, `devmonitor` will be available in your PATH. The app runs in your menu bar.
+
+### Manual Download
+```bash
+# Download latest release
+curl -L https://github.com/ibrahem-softwareeng/devmonitor/releases/latest/download/devmonitor-darwin-universal -o devmonitor
 chmod +x devmonitor
 ./devmonitor
 ```
 
 ### Build from Source
 ```bash
-git clone https://github.com/user/devmonitor.git
+git clone https://github.com/ibrahem-softwareeng/devmonitor.git
 cd devmonitor
-./build.sh
+make build
 ./dist/devmonitor
 ```
+
+## ⚡ Quick Start
+
+1. **Install**: `brew tap ibrahem-softwareeng/devmonitor && brew install devmonitor`
+2. **Run**: `devmonitor` (app appears in menu bar)
+3. **Click**: The menu bar icon to see your dev processes
+4. **Hover**: Over any item for detailed information
+5. **Settings**: Click "⚙️ Settings" to customize ports and features
 
 ## 📖 Usage
 
 ### Start DevMonitor
 ```bash
 # Start the menu bar app
-./devmonitor
+devmonitor
 
 # Show version
-./devmonitor -version
+devmonitor --version
 
 # Show help
-./devmonitor -help
+devmonitor --help
 ```
 
 ### Using the Interface
@@ -100,6 +116,19 @@ cd devmonitor
 - **Config**: `~/.devmonitor/config.json`
 - **Crash Logs**: `~/.devmonitor/crashes.json`
 
+## 🗑️ Uninstallation
+
+### Homebrew
+```bash
+brew uninstall devmonitor
+brew untap ibrahem-softwareeng/devmonitor
+```
+
+### Remove Configuration
+```bash
+rm -rf ~/.devmonitor
+```
+
 ## 🔧 Development
 
 ### Requirements
@@ -109,6 +138,8 @@ cd devmonitor
 
 ### Build
 ```bash
+make build
+# or use the build script
 ./build.sh
 ```
 
